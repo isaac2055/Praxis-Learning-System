@@ -1,0 +1,27 @@
+# ── Safety: never publish third-party copyrighted material ──────────────
+*.pdf
+*.doc
+*.docx
+*.ppt
+*.pptx
+*.epub
+
+# Never mirror private vault directories, however they arrive here
+**/Past Exams/
+**/Literature/
+**/Courses (Material to Integrate)/
+
+# ── OS / editor ─────────────────────────────────────────────────────────
+.DS_Store
+.obsidian/
+*.swp
+
+# ── R ───────────────────────────────────────────────────────────────────
+.Rhistory
+.RData
+.Rproj.user/
+*.Rproj
+
+# ── Scratch ─────────────────────────────────────────────────────────────
+scratch/
+tmp/
