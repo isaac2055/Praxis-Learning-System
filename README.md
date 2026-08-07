@@ -2,6 +2,27 @@
 
 A self-directed graduate curriculum in **quantitative methods** and **social-personality psychology literature**, run as a structured program with pre-registered assessments, worked solutions, and a public grade log.
 
+---
+
+## Why this exists
+
+**Formal training ends. The field does not.**
+
+Two flagship journals in this discipline publish more each month than any individual can read, and the shelf life of "current" is a couple of years. Meanwhile the foundations everything rests on — the statistics — are typically learned once, under deadline, and never revisited. The predictable result is a professional who is fluent in the vocabulary, slowly falling behind at the edges, and quietly reliant on methods they could not derive.
+
+Four specific failure modes, each of which this program is built to answer:
+
+| The problem | The response |
+|---|---|
+| **Reading is not retention.** A paper read once and never retrieved is gone in months. Familiarity survives; content doesn't. | Every paper becomes retrieval practice — spaced, two-directional, tested weekly. |
+| **Currency and depth compete.** Time spent keeping up is time not spent going deeper. | Two arms run in parallel rather than in sequence. Neither waits for the other. |
+| **Structure disappears after coursework.** Nothing sets a syllabus, nothing marks the work, nothing notices a skipped month. | Fixed cadence, graded instruments, an unforgiving certificate ladder, a public log. |
+| **Verbal fluency masks real gaps.** One can use a method's name correctly for years without understanding it — and ordinary professional life will never reveal this. | Placement and quiz instruments are deliberately multi-format, because a gap invisible in one format is obvious in another. *(This is not hypothetical — see [the placement exam and its result](S1-variance-sums-of-squares/assessments/placement-exam-response.md).)* |
+
+**What it's for:** knowledge that is *testable* rather than merely familiar — the foundations solid enough to derive, the literature current enough to cite, and a record honest enough to show someone.
+
+---
+
 Two arms run permanently in parallel, roughly two hours a day.
 
 | | **ARM S — Statistics** | **ARM A — Advanced Audits** |
