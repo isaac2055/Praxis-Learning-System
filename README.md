@@ -56,7 +56,7 @@ Two arms run permanently in parallel, roughly two hours a day.
 
 Graded instruments are **pre-registered**: committed and tagged *before* being sat, so the assessment provably predates the attempt. See **[PROTOCOL.md](PROTOCOL.md)**.
 
-Results: **[GRADE-LOG.md](GRADE-LOG.md)** · Awards: **[CERTIFICATES.md](CERTIFICATES.md)**
+Results: **[GRADE-LOG.md](GRADE-LOG.md)** · Awards: **[CERTIFICATES.md](CERTIFICATES.md)** · Naming: **[TAXONOMY.md](TAXONOMY.md)** · Symbols: **[NOTATION.md](NOTATION.md)**
 
 ---
 
