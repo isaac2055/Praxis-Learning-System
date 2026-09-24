@@ -83,3 +83,9 @@ This is **documented continuing education**, not an accredited credential. Asses
 - **Code** (R scripts, utilities) — [MIT](LICENSE)
 
 All explanations, exercises, and assessments here are original work. No third-party course materials, article PDFs, textbook excerpts, or institutional exam papers are reproduced in this repository.
+
+---
+
+## Handoff
+
+Picking this up as an LLM, or handing it to one? Start at **[HANDOFF/00-START-HERE.md](HANDOFF/00-START-HERE.md)**.
