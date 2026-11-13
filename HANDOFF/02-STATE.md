@@ -1,5 +1,13 @@
 # Current State — verified 2026-09-24
 
+> [!important] Update 2026-11-13: restart decided and calendar re-dated
+> - **Day 1 = Mon 2026-11-16.** **Arm S (statistics) only**, 3 sessions/week (Mon/Wed/Fri) plus a Sunday quiz (`quizS` mode). **Arm A is paused**, so the stale-sweep problem in item 2 below is deferred until Arm A resumes.
+> - Why: the original 2 hrs/day × 6 days never started next to a heavy research load (S6 in the field, Ribbon launch, EPA, thesis proposal due by year end). Statistics is the real gap and serves his own analyses directly.
+> - Work App `RAW` now has 8 rows (S1 Weeks 1–2: 2026-11-16 → 11-29). The header shows "Session n of N" and counts down to Day 1. Append Week 3+ rows only after each Sunday quiz.
+> - The quiz day includes a **weekly public post** (what the quiz caught, how AI helped or hindered). This is the start of teaching learning-with-AI publicly under Praxis Brain.
+> - Not deployed to Netlify. The live app at theworkcomps.netlify.app still runs the old calendar until Isaac deploys.
+> - Item 1 below is resolved by this update; item 2 is deferred.
+
 Everything here was checked against disk today. Where older notes disagree, **this file wins** — several paths changed recently.
 
 ---
