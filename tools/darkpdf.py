@@ -28,6 +28,8 @@ never modified.
 """
 import argparse
 import os
+import shutil
+import subprocess
 import sys
 
 try:
@@ -135,6 +137,22 @@ def convert(src, dst, rgb, skip_images):
 
     with open(dst, "wb") as fh:
         writer.write(fh)
+
+    # pypdf expands some documents enormously on write -- one 1.3 MB book came
+    # back at 40 MB, while two other papers round-tripped unchanged. It is the
+    # objects pypdf cannot keep packed, not anything this script adds, and
+    # re-saving through pdfium does not recover it. qpdf does, so use it when
+    # it happens to be installed and simply report the damage when it is not.
+    if shutil.which("qpdf"):
+        tmp = dst + ".qpdf.tmp"
+        try:
+            subprocess.run(["qpdf", "--object-streams=generate",
+                            "--compress-streams=y", dst, tmp],
+                           check=True, capture_output=True)
+            os.replace(tmp, dst)
+        except Exception:
+            if os.path.exists(tmp):
+                os.unlink(tmp)
     return len(writer.pages), skipped
 
 
@@ -164,7 +182,12 @@ def main():
             sys.exit(f"refusing to overwrite the original: {src}")
         n, skipped = convert(src, dst, rgb, a.skip_images)
         note = f", {skipped} left light (images)" if skipped else ""
-        print(f"  {os.path.basename(dst)}  ({n} pages{note})")
+        before, after = os.path.getsize(src), os.path.getsize(dst)
+        size = f", {after / 1e6:.1f} MB"
+        if after > 2 * before and after > 5e6:
+            size += (f" -- up from {before / 1e6:.1f} MB. pypdf could not keep this "
+                     f"one packed; `brew install qpdf` and re-run to get the size back")
+        print(f"  {os.path.basename(dst)}  ({n} pages{note}{size})")
 
 
 if __name__ == "__main__":
