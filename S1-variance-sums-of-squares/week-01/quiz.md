@@ -11,10 +11,10 @@
 ## PART A — Multiple choice *(6)*
 
 **1.** Deviations from the average always add to zero because
-(a) they are squared later anyway (b) the average is the balance point of the data (c) there are equal numbers above and below (d) of rounding
+(a) they are squared later anyway (b) the average is the total shared out equally, so subtracting it from every score removes exactly the total (c) there are equal numbers above and below (d) of rounding
 
 **2.** We square deviations rather than dropping their minus signs mainly because
-(a) it is easier to compute (b) squares are smooth and weight large misses more heavily (c) it makes the answer smaller (d) tradition
+(a) it is easier to compute (b) squares are smooth, and they let one far-out score take over the total (c) it makes the answer smaller (d) tradition
 
 **3.** The average is special because it
 (a) is always in the middle of the range (b) minimises the sum of squared distances (c) equals the median (d) has no deviations

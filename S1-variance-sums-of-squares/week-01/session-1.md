@@ -39,15 +39,28 @@ Now average those five distances to get "typical spread." Add them:
 
 **Zero.** And that is not bad luck with these particular numbers.
 
-### Why the deviations always add to zero
+### Why taking the average off every score always adds back to zero
 
-This happens *every time*, for *every dataset* — and the reason tells you what an average actually is.
+Nothing deep is going on here — it is a bookkeeping fact, and it is worth seeing on your own numbers.
 
-**The average is the balance point of the data.** Picture the numbers as weights on a plank. The average is where you'd put the fulcrum so it balances. Everything below pulls down on one side, everything above pulls on the other, and at the balance point those pulls cancel exactly.
+Your five scores **4, 7, 8, 11, 15** add up to **45**. The average, 9, is just that 45 shared out equally: five scores, nine each. So when you take 9 off every score, you take 9 away five times over — and five nines is **45**, the whole total. You had 45 and you removed 45. There is nothing left to be left over.
 
-So the distances below the average and the distances above it must cancel to zero. That's not a property of your data — it's the *definition* of the balance point.
+Notice that 4, 7, 8, 11, 15 played no part in that argument. Only two things did: the total, and the fact that the average is the total shared out equally. That is true of every set of numbers there has ever been, so the deviations cancel every time. It is not a property of your data; it is a property of what an average *is*.
 
-Which means: **averaging raw distances can never measure spread.** The plus and minus signs destroy the information. We have to get rid of the signs.
+> **If you would rather have a picture than the arithmetic.** Put the five numbers as weights along a plank, and the average is where the fulcrum has to go for it to balance. Everything below 9 pulls down on one side, everything above 9 pulls down on the other, and at the balance point the two pulls are equal — which is the same statement as the deviations adding to nothing. The arithmetic above is the reason; this is only a way of seeing it.
+
+### Why that makes it useless for measuring spread
+
+Zero is a strange answer to "how spread out are these?", but on its own it looks like a quirk. The problem shows up when you try the same measurement on the *other* set from the beginning of this session — **8, 9, 9, 9, 10**, which also averages 9, and which is bunched tightly where yours is scattered. Take 9 off each of those too, and add them up:
+
+| | The five numbers | Each one minus 9 | Added up |
+|---|---|---|---|
+| Scattered | 4, 7, 8, 11, 15 | −5, −2, −1, +2, +6 | **0** |
+| Bunched | 8, 9, 9, 9, 10 | −1, 0, 0, 0, +1 | **0** |
+
+**Same answer for both — and that is the whole problem.** One set runs from 4 to 15, the other never leaves 8 to 10, and this measurement cannot tell them apart. It cannot tell *any* two sets apart, because it returns zero for all of them. A number that is always zero carries no information.
+
+Be clear about which half failed. Measuring each score's distance from the middle was the right instinct, and we are keeping it — look at the two "minus 9" columns above and you can see the scattered set's distances are plainly bigger. What went wrong is only the *adding up*: the minus signs cancel the plus signs, so the total throws away the sizes we just worked out. Stop the signs from cancelling and the distances survive.
 
 ### Two ways to get rid of a sign
 
@@ -58,11 +71,11 @@ Which means: **averaging raw distances can never measure spread.** The plus and 
 
 Both remove the signs. Statistics went almost entirely with **squaring**. Three reasons:
 
-**1 · Big misses count for much more.** Squaring turns a distance of 6 into 36, but a distance of 1 into just 1. That's a 36-to-1 ratio, where dropping signs would have given 6-to-1. Being *badly* wrong is treated as far worse than being slightly wrong — which is usually what we want.
+**1 · One big distance takes over the total.** Look at the 70 in the table above. The distance of 6 turns into 36, which is more than half of that 70 on its own — one score decides most of the answer. Drop the minus signs instead and the same 6 is only 6 out of 16. That is what squaring does: it makes the total mostly about the scores that sit furthest out. And that is what you want from a measure of spread. A set with one score a long way out really is more spread than a set where everything sits close, so the number ought to say so loudly.
 
-**2 · Squares are smooth.** If you graph the squaring function it's a clean curve; dropping minus signs makes a sharp corner. This matters later when we start finding the *lowest point* of such curves — which is exactly what fitting a regression line does.
+**2 · Squares make a smooth bowl.** In a moment you will add up the squared distances measured from several different centres, not just from 9. Plot those totals and squaring gives a smooth curve with one clear lowest point; dropping the minus signs gives a shape with a sharp corner in it. The bottom of a smooth bowl can be found by calculation; a corner cannot. Finding that lowest point is exactly what fitting a regression line does.
 
-**3 · The average is already the answer to a squaring question.** This is the deep one — next section.
+**3 · Squaring is what puts the average at the bottom.** With squares, the smallest total sits at 9, the average. Drop the minus signs instead and it does not. Measured from 9 those distances are 5, 2, 1, 2, 6, adding to **16** — the number in the table above. Measured from 8 they are 4, 1, 0, 3, 7, adding to **15**, which is smaller. So that method's best centre is 8: the median, the middle score, not the average. Squaring is the choice that makes the ordinary average the best centre; the other would have built statistics around a different number. You confirm this by hand in Exercise 1.5.
 
 ### The single idea this course rests on
 
@@ -70,13 +83,15 @@ Add up those squared distances and you get a quantity called the **sum of square
 
 > 25 + 4 + 1 + 4 + 36 = **70**
 
+**That is the answer to the question this session opened with:** *how do you put a single number on how spread out a set of scores is?* Seventy is that number for these five. Try it on the bunched set from the first page — 8, 9, 9, 9, 10, which has the same average of 9. Its distances are −1, 0, 0, 0, 1, so its sum of squares is 1 + 0 + 0 + 0 + 1 = **2**. Seventy against two. The averages could not tell those two sets apart; this number does, and it reads the obvious way round — the bigger it is, the more spread out the scores are. Variance and standard deviation, whose names you already know, are both built directly out of it.
+
 Now try something. Instead of measuring distances from the average (9), measure them from some *other* number — say 8, or 10 — and add up the squares again.
 
 **The total always comes out bigger.** Every time, for any dataset, from any other centre.
 
 > ### The average is precisely the number that makes the sum of squared distances as small as it can possibly be.
 
-That property has a name: **least squares**. You will meet the phrase in every single module of this course. When you later fit a regression line, you are doing exactly this — hunting for the line that makes a sum of squared distances as small as possible. The average is just the simplest possible version, where the "model" is a single number.
+Being the number that makes the sum of squared distances smallest is what **least squares** names. You will meet the phrase in every single module of this course. When you later fit a regression line, you are doing exactly this — hunting for the line that makes a sum of squared distances as small as possible. The average is just the simplest possible version, where the "model" is a single number.
 
 You'll verify this yourself by hand in a few minutes. Don't take it on faith.
 
@@ -114,7 +129,18 @@ SS = sum of (each score − average), each one squared
 
 ### One loose end, deliberately left
 
-You might reasonably expect that to get variance you'd divide the sum of squares by how many scores there are — 70 ÷ 5. That's *nearly* right. The standard formula divides by **one less than** the number of scores: 70 ÷ 4.
+The sum of squares keeps growing as you add scores — fifty scores will out-total five however tightly the fifty sit together — so you cannot compare it between groups of different sizes.
+
+Here is that happening on the smallest example there is. Two sets, the second being the first written out twice, so they are spread *identically*:
+
+| The scores | Average | Sum of squares | Divided by how many |
+|---|---|---|---|
+| 2, 4, 6 | 4 | 4 + 0 + 4 = **8** | 8 ÷ 3 = **2.67** |
+| 2, 4, 6, 2, 4, 6 | 4 | 8 + 8 = **16** | 16 ÷ 6 = **2.67** |
+
+Read as spread — bigger means more spread out — those totals say the second set is twice as scattered as the first. It is not — it is the same numbers again. The last column is the repair: divide the total by how many scores went into it and you get a figure *per score*, the same for both, as it should be. That per-score figure is the **variance**. Do it to your own five scores and you get 70 ÷ 5 = **14**.
+
+Except the standard formula does not divide by 5. It divides by **one less than** the number of scores: 70 ÷ 4 = **17.5**. Nothing you have done is wrong, and 14 is the answer the reasoning above gives. Session 2 is entirely about why the extra step is needed.
 
 **Leave that alone for now.** Session 2 is entirely about why, and the reason deserves its own two hours.
 
@@ -133,7 +159,7 @@ Same numbers. Square each distance, add them up. That total is the sum of square
 ### Exercise 1.3 — the least-squares demonstration *(the important one)*
 Back to **4, 7, 8, 11, 15** — average 9, sum of squares 70.
 
-Now measure the distances from a *different* centre each time, square them, and total:
+Each number you try is a **centre** — just a candidate for the middle, 9 being the one you have used so far. Measure from a different centre each time: go back to the five original scores **4, 7, 8, 11, 15** (not to the squares you just added), subtract the centre from each one, square each result, and add the five squares.
 
 | Centre | Sum of squared distances |
 |---|---|
@@ -142,7 +168,9 @@ Now measure the distances from a *different* centre each time, square them, and 
 | 10 | ? |
 | 11 | ? |
 
-Then answer: **does anything beat the average?**
+Then answer: **does any other centre leave a smaller total than 70?**
+
+Once you have the four totals, Exercise 1.4 explains why no centre ever can: the gap above 70 is always (how far you moved)² × (how many scores), and that quantity is never negative. Four centres is a demonstration; the rule is the reason.
 
 ### Exercise 1.4 — find the pattern
 Look at your four totals. For each, work out how much bigger it is than 70, and compare that to how far the centre was from 9.
@@ -152,7 +180,7 @@ Write the rule you've found as one sentence. *(Hint: it involves how many scores
 Then **predict** the total for a centre of 13 using your rule, and only afterwards compute it to check.
 
 ### Exercise 1.5 — the other method
-Add up the *unsquared* distances (signs dropped) around 9, then around 8. Does the average still win? What does that tell you about "least squares" versus "least absolute distances" being genuinely different rules?
+Add up the *unsquared* distances (signs dropped) with 9 as the centre, then with 8. Is the total still smallest at 9? What does that tell you about "least squares" versus "least absolute distances" being genuinely different rules?
 
 ---
 
@@ -161,7 +189,7 @@ Add up the *unsquared* distances (signs dropped) around 9, then around 8. Does t
 Open the console only once the exercises are done on paper.
 
 ```r
-x <- c(4, 7, 8, 11, 15)   # store the five scores, call them x
+x <- c(4, 7, 8, 11, 15)   # c() is R's "combine these into a list"; call the list x
 
 mean(x)                   # the average: 9
 x - mean(x)               # each score minus the average
@@ -175,13 +203,13 @@ sum((x - mean(x))^2)      # add the squares -> 70
 Now check Exercise 1.3 mechanically:
 
 ```r
-ss_around <- function(centre) sum((x - centre)^2)   # a reusable recipe
+ss_at <- function(centre) sum((x - centre)^2)   # a reusable recipe
 
-sapply(8:11, ss_around)      # totals for centres 8, 9, 10, 11
+sapply(8:11, ss_at)      # totals for centres 8, 9, 10, 11
 
 # and draw the whole picture
 candidates <- seq(7, 11, by = 0.1)
-plot(candidates, sapply(candidates, ss_around), type = "l",
+plot(candidates, sapply(candidates, ss_at), type = "l",
      xlab = "candidate centre", ylab = "sum of squared distances")
 abline(v = mean(x), lty = 2)   # dashed line at the average
 ```
@@ -197,9 +225,9 @@ Look at that curve: a smooth valley whose lowest point sits exactly at the avera
 For Anki, both directions where it makes sense:
 
 - What is a **deviation**? → a score minus the average
-- Why do deviations always add to zero? → the average is the balance point; the pulls above and below cancel exactly
+- Why does taking the average off every score always add to zero? → the average is the total shared out equally, so subtracting it from every score removes exactly the total
 - Two ways to remove the sign of a distance → drop the minus sign (absolute value); square it
-- Three reasons squaring won → big misses count more · smooth curve · the average already minimises it
+- Why square the distances rather than drop their minus signs? → one far-out score dominates the total, which is what a measure of spread should do · it gives a smooth bowl whose lowest point can be calculated · it makes the average the best centre, where dropping signs would make the median best instead
 - What is the **sum of squares**? → take each score, subtract the average, square it, add them all up
 - What's special about the average, in least-squares terms? → no other centre gives a smaller sum of squared distances
 - Say "Σ(x − x̄)²" out loud → "add up: each score minus the average, squared"
@@ -208,9 +236,9 @@ For Anki, both directions where it makes sense:
 
 ## Check before Session 2
 
-- [ ] I can say, without looking, why the deviations add to zero
+- [ ] I can say, without looking, why taking the average off every score adds to zero — and why that makes the total useless for measuring spread
 - [ ] I computed a sum of squares by hand for two datasets
-- [ ] I confirmed no centre beats the average, and found the rule in 1.4
+- [ ] I confirmed no centre gives a smaller total than the average does, and found the rule in 1.4
 - [ ] I can say what "least squares" means in one sentence
 - [ ] I can read **Σ(x − x̄)²** aloud as an English sentence
 
