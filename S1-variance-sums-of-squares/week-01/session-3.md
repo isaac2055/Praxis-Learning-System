@@ -57,12 +57,12 @@ Here is the fact that makes statistics possible. If you square each piece and ad
 
 > **SS total = SS between + SS within**
 
-- **SS between** — take each group's average, measure its distance from the grand average, square it, and multiply by how many scores are in that group. This is the spread *explained by grouping*.
+- **SS between** — take each group's average, measure its distance from the grand average, square it, and multiply by how many scores are in that group. This is the spread *explained by grouping*. The multiplication is there because that one distance belongs to every score in the group, not just to its average: all three of Group B's scores sit in a group whose average is 1.5 above the grand average, so 1.5² is counted three times, once per score. It is a sum over scores like the other two, written the short way.
 - **SS within** — inside each group, measure each score's distance from its **own** group's average, square, and add. This is the spread *left over*.
 
-This is not obvious and it is not an approximation — it is exact, every time. (When you square a sum you'd normally expect a leftover cross-term; here it cancels to exactly zero, precisely because deviations around an average sum to zero — Session 1.)
+This is not obvious and it is not an approximation — it is exact, every time. (Squaring a sum of two things normally leaves a third, mixed quantity behind on top of the two squares. Here that mixed quantity works out to exactly zero, and it does so because of the zero-sum fact from Session 1: the within-group distances add to zero inside every group.)
 
-**That identity is the engine of the rest of this course.** ANOVA divides those two pieces to make an F. Regression does the same split with a line instead of groups and calls the pieces "model" and "residual." R² is one piece over the total. Every one of them is this.
+**That identity is the engine of the rest of this course.** ANOVA divides those two pieces by their degrees of freedom and compares them. Regression does the same split with a line instead of groups, and calls the pieces "model" and "residual." In both, the headline figure is one piece over the total — the thing named two paragraphs below. Every one of them is this split.
 
 ### Doing it with our numbers
 
@@ -97,7 +97,7 @@ That proportion has a name you will meet constantly: it is what **R²** measures
 
 | Written | Said aloud | Means |
 |---|---|---|
-| **SS_total** | "ess-ess total" | spread of all scores around the grand average |
+| **SS_total** | "ess-ess total" | spread of all scores measured from the grand average |
 | **SS_between** | "ess-ess between" | spread explained by group membership |
 | **SS_within** | "ess-ess within" | spread left inside groups |
 | **x̄_grand** | "ex-bar grand" | the average of everything |
@@ -143,7 +143,7 @@ Then build a small example of each and confirm.
 |---|---|
 | P | 1, 3 |
 | Q | 5, 7 |
-| R | 9, 11 |
+| S | 9, 11 |
 
 Same partition, three groups this time. Does the identity still hold?
 

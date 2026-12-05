@@ -36,13 +36,13 @@ The problem is that you had to **estimate the average from the same data you're 
 
 Think about what the average is: from Session 1, it is the number that makes the sum of squared distances **as small as it can possibly be**. Your sample's average is custom-fitted to your sample. It sits exactly where it minimises the spread *of those particular numbers*.
 
-But the population's true average is some other number — you don't know it, and it almost certainly isn't exactly 9. And measuring distances from that true average would give a **bigger** total, because 9 is the minimising value and nothing beats it.
+But the population's true average is some other number — you don't know it, and it almost certainly isn't exactly 9. And measuring distances from that true average would give a **bigger** total. Session 1 is the reason: 9 is the one number that makes this total as low as it can go for these five scores, so every other centre — the population's true average included — gives more.
 
 So:
 
 > Measuring spread around your sample's own average always gives you a number that is **too small** — because the sample average is exactly the value that makes it as small as possible.
 
-Dividing by a smaller number (4 instead of 5) makes the result bigger, which corrects for it. Not a fudge — a correction with an exact size.
+Dividing by a smaller number (4 instead of 5) makes the result bigger, which is the direction the answer has to move. Not a fudge, and not a nudge of unknown size: dividing by *n* shrinks the answer by exactly the fraction (*n* − 1) ÷ *n*, and dividing by *n* − 1 undoes exactly that. The simulation at the end of this session shows it happening.
 
 ### Now the other way to see it: what's actually free
 
@@ -68,7 +68,7 @@ You spent one degree of freedom estimating the average. Five numbers, one estima
 
 > **Degrees of freedom = how many independent pieces of information you have left, after paying for whatever you estimated from the data.**
 
-Every estimate you make from your data costs one. Estimate one average → lose one. Later, when you fit a regression line with three predictors, you'll estimate four things and lose four. Same logic, every time.
+Every estimate you make from your data costs one. Estimate one average → lose one. Later, when you fit a regression line with three predictors, you estimate four things — three slopes and a starting height — and so lose four. Same logic, every time; only the number of estimates changes.
 
 **Variance (of a sample)** = sum of squares ÷ degrees of freedom = 70 ÷ 4 = **17.5**
 
@@ -121,7 +121,7 @@ For **4, 7, 8, 11, 15** (SS = 70):
 For **3, 6, 6, 9, 11, 13**: find the average, the deviations (check they sum to zero), the sum of squares, the degrees of freedom, the variance, and the SD.
 
 ### Exercise 2.4 — the correction shrinks
-Compute the sample variance of **2, 4, 6** (n = 3). Then imagine the same spread with n = 30 and SS = 700: compute SS/n and SS/(n−1) and compare the *percentage* difference to the n = 3 case.
+Compute the sample variance of **2, 4, 6** (n = 3). Then take a quite separate, much larger study — n = 30, SS = 700 — and compute SS/n and SS/(n−1) for that one too. The two datasets are unrelated; what you are comparing is not their spread but the *percentage gap* between the two divisions in each case.
 
 **Then answer:** for which sample size does the *n* − 1 correction matter more, and why does that make sense?
 
@@ -156,13 +156,21 @@ population <- 1:100             # our whole world: the numbers 1 to 100
 true_var <- sum((population - mean(population))^2) / 100   # divide by n: population
 true_var                        # 833.25
 
-# draw 10,000 samples of 5, computing variance both ways
-n_div  <- replicate(10000, { s <- sample(population, 5); sum((s-mean(s))^2)/5 })
-nm1_div <- replicate(10000, { s <- sample(population, 5); sum((s-mean(s))^2)/4 })
+# 10,000 samples of 5, each sample measured BOTH ways, so the two
+# columns can never be comparing different draws
+both <- replicate(10000, {
+  s  <- sample(population, 5, replace = TRUE)
+  ss <- sum((s - mean(s))^2)
+  c(div_n = ss/5, div_n1 = ss/4)
+})
 
-mean(n_div)     # divides by n   -> lands well BELOW 833
-mean(nm1_div)   # divides by n-1 -> lands close to 833
+mean(both["div_n",  ])   # near 667 -- sits BELOW the true 833.25
+mean(both["div_n1", ])   # near 833 -- lands on it
 ```
+
+**Two details in that code that are not decoration.** `replace = TRUE` makes each of the five draws independent, which is what "a sample from a large population" means; drawing 5 out of 100 *without* replacement is a slightly narrower problem and converges on 841.67 instead of 833.25. And measuring each sample both ways, rather than drawing twice, removes the question of whether the two columns got comparable draws.
+
+The 667 is not a near miss either: 833.25 × 4/5 = **666.6**, the exact shrinkage (*n* − 1) ÷ *n* predicts. Ten thousand runs land a few units off; more runs land closer.
 
 Dividing by *n* is wrong **on average, systematically** — it doesn't scatter around the truth, it sits below it. That is what "biased" means in statistics: not sloppy, but *reliably off in one direction*. Dividing by *n* − 1 removes exactly that bias.
 
